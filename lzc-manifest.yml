@@ -14,7 +14,6 @@ usage: |
   - 对应上游 Docker 部署：web（Next.js + 进程内 worker）+ Postgres + PanSou。
   - 数据保存在 /lzcapp/var/data 与 /lzcapp/var/postgres，卸载应用会一并删除，请定期备份。
   - 请勿把应用端口直接暴露到公网；如需远程访问，请使用平台域名或隧道。
-
 application:
   subdomain: mediaryscout
   multi_instance: false
@@ -23,13 +22,12 @@ application:
   upstreams:
     - location: /
       backend: http://web:3000/
-
 services:
   web:
     # 由本仓库镜像工作流从 fancydirty/mediary-scout 构建并推送到 GHCR，
     # 再由 LazyCat Action 根据上游版本自动更新此 tag；运行时经 ghcr.1ms.run 镜像拉取。
-    # upstream: ghcr.io/lcmd-microserver/mediary-scout:2026.11.29
-    image: ghcr.1ms.run/lcmd-microserver/mediary-scout:2026.11.29
+    # upstream: ghcr.io/lcmd-microserver/mediary-scout:2026.12.31
+    image: ghcr.1ms.run/lcmd-microserver/mediary-scout:2026.12.31
     depends_on:
       - postgres
       - pansou
@@ -54,7 +52,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 60s
-
   postgres:
     image: docker.1ms.run/library/postgres:16-alpine
     environment:
@@ -72,7 +69,6 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
-
   pansou:
     image: ghcr.io/fish2018/pansou-web:latest
     environment:

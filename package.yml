@@ -1,5 +1,5 @@
 package: community.lazycat.app.mediaryscout
-version: "2026.11.29"
+version: 2026.12.31
 name: Mediary Scout
 description: "Agent-driven media library for your own cloud drives: search, transfer and verify movies, shows and anime."
 min_os_version: "1.5.0"
